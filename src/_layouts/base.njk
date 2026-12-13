@@ -22,12 +22,17 @@
   <body class="font-roboto">
     {% include 'nav.njk' %}
     {{content | safe}}
-    <footer class="py-5">
-      <div class="container px-4">
+    <footer class="py-6 border-t border-stone-200 mt-8">
+      <div class="container px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-stone-600">
         <div>
           <h5>&copy; <span id="copyright"><script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script></span> Light &amp; Life Massage. All rights reserved.</h5>
         </div>
+        <nav aria-label="Legal" class="flex items-center gap-4">
+          <a href="/privacy" class="hover:text-rose-950 underline-offset-4 hover:underline">Privacy Policy</a>
+          <a href="/terms" class="hover:text-rose-950 underline-offset-4 hover:underline">Terms of Service</a>
+        </nav>
       </div>
     </footer>
+    {% include 'booking-dialogs.njk' %}
   </body>
 </html>

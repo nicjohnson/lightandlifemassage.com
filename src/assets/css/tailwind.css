@@ -22,3 +22,159 @@ h1, h2, h3, h4, .ff-serif {
 .fa-ul {
   margin-left: 1.5em;
 }
+
+/* Booking modal dialogs (nearly full-screen, top-layer animated, scroll-contained) */
+dialog.booking-dialog {
+  width: min(96vw, 1280px);
+  max-width: none;
+  height: calc(100vh - 2rem);
+  height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgb(76 5 25 / 0.14);
+  border-radius: 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (max-width: 640px) {
+  dialog.booking-dialog {
+    width: calc(100vw - 1rem);
+    height: calc(100vh - 1rem);
+    height: calc(100dvh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    border-radius: 0.75rem;
+  }
+}
+
+dialog.booking-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.booking-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.booking-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+dialog.booking-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(24 20 20 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.booking-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(24 20 20 / 0.65);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.booking-dialog {
+    transform: scale(0.96) translateY(8px);
+  }
+
+  dialog.booking-dialog[open]:where(:not([data-closing])) {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.booking-dialog,
+  dialog.booking-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+@starting-style {
+  dialog.booking-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+
+  dialog.booking-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgb(24 20 20 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    dialog.booking-dialog[open]:where(:not([data-closing])) {
+      transform: scale(0.96) translateY(8px);
+    }
+  }
+}
+
+.booking-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  background-color: #faf9f8;
+  border-bottom: 1px solid #e7e5e4;
+  flex-shrink: 0;
+}
+
+.booking-dialog-close {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #4c0519;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.booking-dialog-close:hover {
+  background-color: rgb(76 5 25 / 0.08);
+  border-color: rgb(76 5 25 / 0.15);
+}
+
+.booking-dialog-close:focus-visible {
+  outline: 2px solid #4c0519;
+  outline-offset: 2px;
+}
+
+.booking-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 0.75rem 1rem;
+  background-color: #ffffff;
+}
+
+.booking-dialog-body .breely-inline {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-dialog-body .breely-inline iframe.breely-iframe {
+  width: 100%;
+  min-height: calc(100dvh - 8.5rem);
+  flex: 1 1 auto;
+  border: 0;
+}
