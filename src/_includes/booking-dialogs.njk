@@ -79,10 +79,56 @@
     dialog.close();
   }
 
+  window.dataLayer = window.dataLayer || [];
+
+  const BOOKING_META = {
+    'booking-dialog-sandy': { booking_location: 'sandy', booking_form_id: '25585' },
+    'booking-dialog-orem': { booking_location: 'orem', booking_form_id: '25903' },
+  };
+
+  function getBookingPlacement(button) {
+    if (button.closest('nav')) return 'nav';
+    if (button.closest('.hero')) return 'hero';
+    const serviceSection = button.closest('section.service[id]');
+    if (serviceSection) return `service:${serviceSection.id}`;
+    return 'other';
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = event.target instanceof Element
+      ? event.target.closest('button[command="show-modal"][commandfor]')
+      : null;
+    if (!button) return;
+    const targetId = button.getAttribute('commandfor');
+    const meta = targetId ? BOOKING_META[targetId] : null;
+    if (!meta) return;
+    const placement = getBookingPlacement(button);
+    const dialog = document.getElementById(targetId);
+    if (dialog instanceof HTMLDialogElement) {
+      dialog.dataset.lastPlacement = placement;
+    }
+    window.dataLayer.push({
+      event: 'booking_dialog_open',
+      booking_location: meta.booking_location,
+      booking_placement: placement,
+      booking_form_id: meta.booking_form_id,
+    });
+  });
+
   const dialogs = document.querySelectorAll('dialog.booking-dialog');
 
   for (const dialog of dialogs) {
     dialog.addEventListener('close', () => {
+      const meta = BOOKING_META[dialog.id];
+      if (meta) {
+        window.dataLayer.push({
+          event: 'booking_dialog_close',
+          booking_location: meta.booking_location,
+          booking_placement: dialog.dataset.lastPlacement || 'unknown',
+          booking_form_id: meta.booking_form_id,
+        });
+        delete dialog.dataset.lastPlacement;
+      }
       dialog.removeAttribute('data-closing');
       dialog.returnValue = '';
     });
