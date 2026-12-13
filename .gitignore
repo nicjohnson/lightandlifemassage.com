@@ -10,6 +10,7 @@
 /dist
 /_site
 /.cache
+/.wrangler
 
 # misc
 .DS_Store

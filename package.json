@@ -9,7 +9,9 @@
     "dev:11ty": "eleventy --serve",
     "dev:css": "tailwindcss -i src/assets/css/tailwind.css -o _site/assets/css/style.css --watch",
     "build:11ty": "rm -rf _site && eleventy",
-    "build:css": "tailwindcss -i src/assets/css/tailwind.css -o _site/assets/css/style.css --postcss"
+    "build:css": "tailwindcss -i src/assets/css/tailwind.css -o _site/assets/css/style.css --postcss",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
   },
   "keywords": [],
   "author": "",
@@ -22,7 +24,8 @@
     "npm-run-all": "4.1.5",
     "postcss": "8.5.26",
     "style-loader": "4.0.0",
-    "tailwindcss": "3.4.10"
+    "tailwindcss": "3.4.10",
+    "wrangler": "^4.173.1"
   },
   "dependencies": {
     "alpinejs": "3.14.1"
