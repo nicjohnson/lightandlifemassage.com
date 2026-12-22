@@ -36,6 +36,25 @@
   </div>
 </dialog>
 
+<dialog id="booking-dialog-gift-certificates" class="booking-dialog" closedby="any" aria-labelledby="booking-dialog-gift-certificates-title">
+  <div class="booking-dialog-header">
+    <div class="flex items-center gap-3">
+      <img src="/assets/img/ll-logo.png" alt="" class="h-7 w-auto">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-rose-950/70 font-semibold leading-none mb-1">Light &amp; Life Massage</p>
+        <h1 id="booking-dialog-gift-certificates-title" class="text-xl md:text-2xl text-rose-950 leading-tight">Gift Certificates</h1>
+      </div>
+    </div>
+    <button type="button" command="close" commandfor="booking-dialog-gift-certificates" aria-label="Close Gift Certificates dialog" autofocus class="booking-dialog-close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="booking-dialog-body">
+    <script type="text/javascript" src="https://lightandlife.breely.com/embed.js?url=%2Fform%2F20444"></script>
+    <div class="breely-inline" data-url="https://lightandlife.breely.com/form/20444"></div>
+  </div>
+</dialog>
+
 <script type="module">
   if (!('commandForElement' in HTMLButtonElement.prototype)) {
     import('https://esm.run/invokers-polyfill');
@@ -84,6 +103,7 @@
   const BOOKING_META = {
     'booking-dialog-sandy': { booking_location: 'sandy', booking_form_id: '25585' },
     'booking-dialog-orem': { booking_location: 'orem', booking_form_id: '25903' },
+    'booking-dialog-gift-certificates': { booking_location: 'gift_certificates', booking_form_id: '20444' },
   };
 
   function getBookingPlacement(button) {
